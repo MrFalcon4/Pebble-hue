@@ -1,0 +1,26 @@
+Measurements from the emery emulator (sample build, Dec 2 2026, UTC-6). Host timestamps (first column,
+seconds mod 1000) come from piping `pebble logs` through emu/stamp.py; the watch's own time_ms() is not
+reliable to better than ~1 s in the emulator (its seconds and ms parts can disagree).
+
+== 700 ms debounce: five UP presses 200 ms apart in one emu-button call, brightness 50% -> 100% ==
+608.915 [20:40:08] perf: level step at +43600 ms [raw 565.022 -> 608.622]
+609.073 [20:40:09] perf: level step at +44801 ms [raw 565.022 -> 609.823]
+609.273 [20:40:09] perf: level step at +44002 ms [raw 565.022 -> 609.024]
+609.474 [20:40:09] perf: level step at +44203 ms [raw 565.022 -> 609.225]
+609.675 [20:40:09] perf: level step at +44403 ms [raw 565.022 -> 609.425]
+610.374 [20:40:10] level: send 100%
+610.374 [20:40:10] perf: level send at +45103 ms
+last step received 609.675 -> send received 610.374 = 699 ms, one send for five steps.
+
+== Cold launch from the persisted snapshot (12 rows) ==
+model: loaded 12 rows from persist
+perf: snapshot loaded at +1 ms ... +3 ms
+perf: init done at +4 ms ... +13 ms
+perf: first row drawn at +5 ms ... +16 ms     (7 launches: 7, 7, 6, 6, 6, 5, 16 ms; 16 ms was the first launch after an emulator restart)
+heap after init: used=1336 free=109744..109816
+heap before deinit: used=612..716
+Heap Usage ... Still allocated <0B>   (all 5 exits whose log lines I kept; none showed a leak)
+Heap Usage ... Used <1452B> x4, <2140B>, <2964B>   (per-run peak; 2964 B after list + detail + brightness + toast)
+
+== Idle redraw cost ==
+phone resends all 12 identical rows: perf: changes=2 reloads=1 repaints=0 skipped=12..27 row_draws=16..20 (per session)
