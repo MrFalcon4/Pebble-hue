@@ -1,0 +1,14 @@
+75.599 [20:47:55] model.c:104> model: loaded 12 rows from persist
+75.599 [20:47:55] perf.c:31> perf: snapshot loaded at +3 ms [raw 75.712 -> 75.715]
+75.610 [20:47:55] perf.c:31> perf: init done at +13 ms [raw 75.712 -> 75.725]
+75.655 [20:47:55] main.c:43> heap after init: used=1336 free=109744
+75.655 [20:47:55] perf.c:31> perf: first row drawn at +16 ms [raw 75.712 -> 75.728]
+117.896 [20:48:37] comm.c:338> phone disconnected
+124.967 [20:48:44] perf.c:43> perf: changes=2 reloads=1 repaints=0 skipped=27 row_draws=20
+125.011 [20:48:45] main.c:43> heap before deinit: used=612 free=110468
+125.011 [20:48:45] ocess_manager.c:497> Heap Usage for App <Hue Lights: Total Size <111080B> Used <1452B> Still allocated <0B>
+147.619 [20:49:07] model.c:104> model: loaded 12 rows from persist
+147.667 [20:49:07] perf.c:31> perf: snapshot loaded at +1 ms [raw 147.734 -> 147.735]
+147.667 [20:49:07] perf.c:31> perf: init done at +4 ms [raw 147.734 -> 147.738]
+147.667 [20:49:07] main.c:43> heap after init: used=1336 free=109744
+147.667 [20:49:07] perf.c:31> perf: first row drawn at +6 ms [raw 147.734 -> 147.740]

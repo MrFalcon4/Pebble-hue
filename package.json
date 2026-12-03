@@ -1,0 +1,64 @@
+{
+  "name": "hue-lights",
+  "author": "einar falcon",
+  "version": "1.0.0",
+  "license": "MIT",
+  "keywords": [
+    "pebble-app"
+  ],
+  "private": true,
+  "dependencies": {},
+  "pebble": {
+    "displayName": "Hue Lights",
+    "uuid": "36a0a708-a590-4c89-9875-98cfa9a074e6",
+    "sdkVersion": "3",
+    "manifestVersion": 2,
+    "enableMultiJS": true,
+    "targetPlatforms": [
+      "emery"
+    ],
+    "watchapp": {
+      "watchface": false
+    },
+    "messageKeys": [
+      "hello",
+      "cmd",
+      "idx",
+      "total",
+      "key",
+      "kind",
+      "name",
+      "flags",
+      "bri",
+      "age",
+      "sample",
+      "status",
+      "op",
+      "value",
+      "text"
+    ],
+    "resources": {
+      "media": []
+    },
+    "usesPermissions": [
+      {
+        "name": "HomeControl",
+        "plugin": "6f9c1a44-3d1e-4b8a-9c2f-0d5e7a1b3c40",
+        "reason": "To turn your Hue lights, rooms and home on and off and set their brightness from your watch",
+        "required": true
+      },
+      {
+        "name": "InvokeAction",
+        "plugin": "6f9c1a44-3d1e-4b8a-9c2f-0d5e7a1b3c40",
+        "reason": "To turn your Hue lights, rooms and home on and off and set their brightness from your watch",
+        "required": true
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js && sh test/c/run.sh",
+    "test:js": "node --test test/*.test.js",
+    "test:c": "sh test/c/run.sh",
+    "check-release": "node tools/check-release.js"
+  }
+}
