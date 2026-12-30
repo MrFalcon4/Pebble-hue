@@ -1,0 +1,71 @@
+{
+  "name": "hue-lights-sample-plugin",
+  "author": "einar falcon",
+  "version": "0.0.1",
+  "private": true,
+  "pebble": {
+    "displayName": "SAMPLE Hue Fixture (emulator only)",
+    "uuid": "290994a5-b06a-417e-b75f-a80ed573a96b",
+    "sdkVersion": "3",
+    "usesPermissions": [],
+    "projectType": "plugin",
+    "plugin": {
+      "description": "Emulator test fixture: made-up SAMPLE lights in memory, shaped like the Hue plugin's home/* sources and set_on/set_brightness actions. Talks to no bridge. Never publish.",
+      "script": "src/plugin.js",
+      "sources": [
+        {
+          "category": "home",
+          "items": ["room_lights", "light"],
+          "properties": {
+            "name": ["shortText"],
+            "on": ["boolean", "shortText"],
+            "brightness": ["numericValue", "shortText"]
+          },
+          "supportsMultiple": true,
+          "suggestedRefreshIntervalSec": 30
+        },
+        {
+          "category": "home",
+          "items": ["home_lights"],
+          "properties": {
+            "name": ["shortText"],
+            "on": ["boolean", "shortText"],
+            "brightness": ["numericValue", "shortText"]
+          },
+          "supportsMultiple": false,
+          "suggestedRefreshIntervalSec": 30
+        }
+      ],
+      "actions": [
+        {
+          "name": "set_on",
+          "description": "SAMPLE fixture: switch a made-up light, room or home in memory.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "item": { "type": "string", "enum": ["home_lights", "room_lights", "light"] },
+              "instanceId": { "type": "string" },
+              "on": { "type": "boolean" }
+            },
+            "required": ["item", "instanceId", "on"]
+          },
+          "targets": ["home/home_lights/on", "home/room_lights/on", "home/light/on"]
+        },
+        {
+          "name": "set_brightness",
+          "description": "SAMPLE fixture: dim a made-up light, room or home in memory. 0 turns it off.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "item": { "type": "string", "enum": ["home_lights", "room_lights", "light"] },
+              "instanceId": { "type": "string" },
+              "percent": { "type": "integer", "minimum": 0, "maximum": 100 }
+            },
+            "required": ["item", "instanceId", "percent"]
+          },
+          "targets": ["home/home_lights/brightness", "home/room_lights/brightness", "home/light/brightness"]
+        }
+      ]
+    }
+  }
+}
